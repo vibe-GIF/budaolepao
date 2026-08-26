@@ -13,8 +13,6 @@
   "dist_limit_m": 3000,
   "base_speed_mps": 4.0,
   "speed_amp": 0.6,
-  "min_speed_mps": 4.0,
-  "max_speed_mps": 5.0,
   "speed_cycle_sec": 25.0,
   "jitter_radius_m": 2.0,
   "ou_theta": 0.8,
@@ -26,7 +24,5 @@
   "lateral_cycle_sec": 15.0,
   "tap_delay_sec": 1.0,
   "window_delay_sec": 15.0,
-  "instance_index": 0,
-  "face_check": true,
-  "face_photo": ""
+  "instance_index": 0
 }
