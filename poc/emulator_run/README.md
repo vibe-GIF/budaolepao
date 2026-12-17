@@ -15,7 +15,7 @@ pip install numpy opencv-python prettytable
 
 编辑 `config.json`，把 `walk_path` 换成你学校操场的经纬度。
 
-已预置XX大学（校区）路线。
+已预置一份示例路线，按需替换为你所在学校的操场坐标。
 
 ### 3. 截取按钮图片
 
