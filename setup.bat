@@ -26,7 +26,7 @@ echo.
 
 :: Install deps
 echo [1/3] Installing dependencies...
-pip install -q numpy opencv-python prettytable fastapi uvicorn pydantic rich pyperclip
+pip install -q numpy opencv-python prettytable fastapi "uvicorn[standard]" pydantic rich pyperclip scikit-learn scipy pandas matplotlib seaborn typing_extensions
 if %errorlevel% neq 0 (
     echo [ERROR] Dependency install failed.
     pause

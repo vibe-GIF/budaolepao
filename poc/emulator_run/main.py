@@ -110,9 +110,13 @@ def find_emu_dir() -> Tuple[Path, Path]:
     if cfg.exists():
         try:
             data = json.loads(cfg.read_text(encoding="utf-8"))
-            mgr_dir = Path(data["emu_dir"])
-            if mgr_dir.joinpath("MuMuManager.exe").is_file():
-                player = Path(data.get("player_path", str(mgr_dir / "MuMuPlayer.exe")))
+            mgr_dir = Path(data.get("emu_dir", ""))
+            # 只有配置里的路径确实存在管理器时才会采纳，否则自动重新探测
+            if str(mgr_dir) and mgr_dir.joinpath("MuMuManager.exe").is_file():
+                player_raw = data.get("player_path", "")
+                player = Path(player_raw) if player_raw else _find_player(mgr_dir)
+                if player and player.is_file():
+                    return mgr_dir, player
                 return mgr_dir, player
         except Exception:
             pass
@@ -122,7 +126,7 @@ def find_emu_dir() -> Tuple[Path, Path]:
         cfg.write_text(json.dumps({
             "emu_dir": str(mgr_dir),
             "player_path": str(player),
-        }), encoding="utf-8")
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
         return mgr_dir, player
     sys.exit(f"{CLR_A}x MuMu not found. Make sure MuMu Player is installed.{CLR_RST}")
 
@@ -134,13 +138,19 @@ def _scan_common_paths() -> Tuple[Path, Path]:
             f"{d}:\\Program Files\\Netease",
             f"{d}:\\Program Files (x86)\\NetEase",
             f"{d}:\\Program Files (x86)\\Netease",
+            f"{d}:\\NetEase\\MuMu",
+            f"{d}:\\MuMu",
+            f"{d}:\\Program Files\\MuMu",
         ]:
             base = Path(root)
             if base.exists():
-                for p in base.rglob("MuMuManager.exe"):
-                    player = _find_player(p.parent)
-                    if player:
-                        return p.parent, player
+                try:
+                    for p in base.rglob("MuMuManager.exe"):
+                        player = _find_player(p.parent)
+                        if player:
+                            return p.parent, player
+                except (PermissionError, OSError):
+                    continue
     return None
 
 
@@ -338,6 +348,10 @@ class UIController:
 
     def click_icon(self, icon_png: str, threshold: float = 0.75,
                    offset: Tuple[int, int] = (0, 0), long_press: bool = False) -> bool:
+        # 模板文件不存在时直接返回 False，让上层走坐标兜底（避免 cv2 报错打断流程）
+        if not Path(icon_png).is_file():
+            print(f"[warn] template missing: {icon_png} (will use fallback coords)")
+            return False
         screen_png = Path("screen.png")
         with screen_png.open("wb") as fp:
             subprocess.run(

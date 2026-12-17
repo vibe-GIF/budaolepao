@@ -14,10 +14,10 @@ def main():
         add_help=False,
     )
     parser.add_argument("command", nargs="?", default="panel",
-                        choices=["run", "detect", "eval", "capture", "config", "scan", "route", "map", "settings", "dashboard", "setup", "panel", "-h", "--help"])
+                        choices=["run", "detect", "eval", "capture", "config", "scan", "route", "map", "settings", "dashboard", "setup", "history", "panel", "-h", "--help"])
     parser.add_argument("-h", "--help", action="store_true", dest="help_flag")
 
-    args, _ = parser.parse_known_args()
+    args, unknown = parser.parse_known_args()
 
     if args.help_flag or args.command in ("-h", "--help"):
         print("Usage: lepao [command]")
@@ -25,6 +25,7 @@ def main():
         print("命令：")
         print("  (默认)   打开 TUI 控制中心，所有功能都在菜单里选")
         print("  run      一键直接启动刷跑脚本")
+        print("  history  查看运行历史/成绩汇总（--export-csv PATH 导出）")
         print("  -h       显示本帮助")
         print()
         print("其余检测/看板/评估/配置/工具都收在控制中心菜单里；")
@@ -45,6 +46,12 @@ def main():
         import subprocess
         sys.exit(subprocess.run([sys.executable, str(script)],
                                  cwd=str(root / "poc" / "emulator_run")).returncode)
+
+    elif args.command == "history":
+        script = root / "lepao_run.py"
+        import subprocess
+        cmd = [sys.executable, "-X", "utf8", str(script), "--history"] + list(unknown)
+        sys.exit(subprocess.run(cmd, cwd=str(root)).returncode)
 
     elif args.command == "detect":
         sys.path.insert(0, str(root / "detection"))

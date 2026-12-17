@@ -14,3 +14,16 @@ detection/**/__pycache__/
 eval/**/__pycache__/
 poc/**/__pycache__/
 budaolepao_cli/__pycache__/
+
+# logs, run history and local backups
+*.log
+*.log.*
+applog_tail.txt
+runs.jsonl
+*.bak
+*.bak_*
+*.zip
+*.zip.sha256
+*.apk
+vendor/frida-server16
+
