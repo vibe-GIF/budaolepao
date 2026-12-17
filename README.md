@@ -1,6 +1,13 @@
 # budaolepao
 步道乐跑 刷跑脚本 + 反作弊检测系统
 
+> **学校支持说明**：`lepao_run.py` 目前**只内置了「深圳信息职业技术学院」的校区数据**
+> （校道路网、校园多边形、跑区点位表、兜底坐标）。其他学校直接运行会报「打卡点不在校园内」。
+> 其他学校 / 校区的适配方法见 **[docs/SCHOOL_ADAPTATION.md](docs/SCHOOL_ADAPTATION.md)**，
+> 配套数据生成脚本是 `tools/build_school_data.py`。
+> 如果只是临时跑，也可以改用旧版 PoC：`poc/emulator_run/main.py` 读 `config.json` 里的
+> `walk_path`，不依赖内嵌校区数据。
+
 ## 环境要求
 
 - Python 3.10+（本机为 3.12.6，已验证可用）
